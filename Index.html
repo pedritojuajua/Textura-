@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Patrón Estilo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background: #f0f0f0;
+            padding: 2rem;
+        }
+        .contenedor {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #222;
+            margin-bottom: 1.5rem;
+        }
+        .caja-entrada {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        input {
+            flex: 1;
+            min-width: 250px;
+            padding: 0.8rem 1rem;
+            font-size: 1.1rem;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+        }
+        button {
+            padding: 0.8rem 1.5rem;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 8px;
+            background: #222;
+            color: #fff;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #444;
+        }
+        .acciones {
+            margin-bottom: 1rem;
+            text-align: right;
+        }
+        #botonCopiar {
+            background: #25d366; /* Color WhatsApp */
+        }
+        #botonCopiar:hover {
+            background: #128c7e;
+        }
+        .resultado {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+
+ display: pre; /* MANTIENE ESPACIOS Y SALTOS */
+            font-family: monospace;
+            font-size: 1rem;
+            line-height: 1.4;
+            white-space: pre;
+            overflow-x: auto;
+            min-height: 300px;
+        }
+        .mensaje-copiado {
+            color: #25d366;
+            font-weight: bold;
+            margin-top: 0.5rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Generador de Patrón para WhatsApp</h1>
+        <div class="caja-entrada">
+            <input type="text" id="textoUsuario" placeholder="Escribe aquí: cartuchera, feliz día, lo que quieras...">
+            <button id="generar">Crear Patrón</button>
+        </div>
+
+        <div class="acciones">
+            <button id="botonCopiar" style="display:none;">📋 Copiar Todo</button>
+            <div class="mensaje-copiado" id="textoCopiado">✅ ¡Copiado! Pega en WhatsApp</div>
+        </div>
+
+        <div class="resultado" id="salida"></div>
+    </div>
+
+    <script>
+        const textoInput = document.getElementById('textoUsuario');
+        const btnGenerar = document.getElementById('generar');
+        const btnCopiar = document.getElementById('botonCopiar');
+        const divSalida = document.getElementById('salida');
+        const msgCopiado = document.getElementById('textoCopiado');
+
+        // FUNCIÓN PRINCIPAL: Genera el patrón EXACTO como tu ejemplo
+        function generarPatron(texto) {
+            let resultado = '';
+            const largo = texto.length;
+
+            // 1. Repetición directa (igual que al principio)
+            for (let i = 0; i < 25; i++) resultado += texto + '\n';
+
+            // 2. Se va corriendo a la derecha (espacios al inicio)
+            for (let espacios = 0; espacios < largo + 15; espacios++) {
+                resultado += ' '.repeat(espacios) + texto + '\n';
+            }
+
+            // 3. Se separan las letras una por una (espacios entre cada letra)
+            for (let separacion = 0; separacion < largo + 10; separacion++) {
+                let linea = '';
+                for (let letra of texto) {
+                    linea += letra + ' '.repeat(separacion);
+                }
+                resultado += linea + '\n';
+            }
+
+            // 4. Se van juntando de nuevo
+            for (let separacion = largo + 10; separacion >= 0; separacion--) {
+                let linea = '';
+                for (let letra of texto) {
+                    linea += letra + ' '.repeat(separacion);
+                }
+                resultado += linea + '\n';
+            }
+
+            // 5. Se desarma letra por letra hacia atrás
+            for (let cortar = largo; cortar > 0; cortar--) {
+                resultado += texto.slice(0, cortar) + '\n';
+            }
+
+            // 6. Se vuelve a armar letra por letra
+            for (let cortar = 1; cortar <= largo; cortar++) {
+                resultado += texto.slice(0, cortar) + '\n';
+            }
+
+            // 7. Patrón cruzado / mezclado (igual que tu ejemplo del final)
+            for (let i = 0; i < 40; i++) {
+                let espaciosIzq = Math.abs(20 - i);
+                resultado += ' '.repeat(espaciosIzq) + texto + '\n';
+            }
+
+            // 8. Repetición final
+            for (let i = 0; i < 30; i++) resultado += texto + '\n';
+
+            return resultado;
+        }
+
+        // Acción al generar
+        btnGenerar.addEventListener('click', () => {
+            const texto = textoInput.value.trim();
+            if (!texto) return alert('Escribe algo primero');
+            
+            const patron = generarPatron(texto);
+            divSalida.textContent = patron;
+            btnCopiar.style.display = 'block';
+            msgCopiado.style.display = 'none';
+        });
+
+        // Acción para COPIAR todo y pegar en WhatsApp
+        btnCopiar.addEventListener('click', () => {
+            const textoACopiar = divSalida.textContent;
+            nav
